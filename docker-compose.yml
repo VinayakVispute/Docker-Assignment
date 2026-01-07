@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  # Java + Spring Boot Calculator
+  calculator-api:
+    build: ./calculator-api
+    ports:
+      - 8081:8081
+  
+  # Go Hello Server
+  hello-server:
+    build: ./hello-server
+    ports:
+      - 8080:8080
+
+  # Node.js Task API (with env variable demo)
+  task-api:
+    build: ./task-api
+    ports:
+      - 3001:5173
+    environment:
+      - PORT=5173  # Demonstrating env variable override
+  
+  # Python Flask Quote API
+  quote-api:
+    build: ./quote-api
+    ports:
+      - 5000:8080
